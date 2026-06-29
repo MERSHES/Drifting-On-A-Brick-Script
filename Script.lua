@@ -7,9 +7,20 @@ local camera = workspace.CurrentCamera
 
 print("Controller script started")
 
-local brickModel = workspace:FindFirstChild("edidavid122farm3")
-local mainPart = nil
+-- SMART DETECTION: Automatically looks for a model named after YOU
+local brickModel = workspace:FindFirstChild(player.Name .. "farm3") 
 
+-- FALLBACK DETECTION: If it can't find it by your name, it looks for any farm brick in the workspace
+if not brickModel then
+    for _, child in ipairs(workspace:GetChildren()) do
+        if string.match(child.Name, "farm") or string.match(child.Name, "brick") then
+            brickModel = child
+            break
+        end
+    end
+end
+
+local mainPart = nil
 if brickModel then
 	for _, obj in ipairs(brickModel:GetDescendants()) do
 		if obj:IsA("BasePart") then
@@ -39,7 +50,7 @@ frame.Parent = gui
 local title = Instance.new("TextLabel")
 title.Size = UDim2.new(1, 0, 0, 40)
 title.BackgroundTransparency = 1
-title.Text = "Movement Controller (Fixed)"
+title.Text = "Cobel Scripts: Movement"
 title.TextColor3 = Color3.new(1,1,1)
 title.Font = Enum.Font.GothamBold
 title.TextSize = 20
